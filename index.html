@@ -14,156 +14,98 @@
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
-
-        /* Indikator elemen teks yang bisa diketik langsung */
         [contenteditable="true"] {
             outline: none;
             border-radius: 6px;
             transition: background-color 0.2s ease, box-shadow 0.2s ease;
             cursor: text;
         }
-        [contenteditable="true"]:hover {
-            background-color: rgba(24, 119, 242, 0.08);
-        }
+        [contenteditable="true"]:hover { background-color: rgba(24, 119, 242, 0.08); }
         [contenteditable="true"]:focus {
             background-color: #ffffff;
             box-shadow: 0 0 0 2px #1877f2;
             padding: 2px 6px;
         }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f0f2f5; }
-        ::-webkit-scrollbar-thumb { background: #bcc0c4; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #1877f2; }
     </style>
 </head>
 <body class="min-h-screen pb-24">
 
+    <!-- Indikator Status Sinkronisasi Cloud -->
+    <div id="sync-status" class="fixed top-2 right-3 z-50 bg-white/90 border border-gray-200 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm text-gray-600 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+        <span>Terhubung ke Cloud</span>
+    </div>
+
     <!-- TOP NAVBAR ALA FACEBOOK -->
     <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
-        <!-- Banner Judul Atas -->
         <div class="bg-[#1877f2] text-white text-center py-2 font-extrabold tracking-[0.25em] text-sm md:text-base uppercase">
             FACEBOOK
         </div>
-        
-        <!-- Bar Pencarian & Ikon Menu FB -->
         <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
-            <!-- Kiri: Logo Bulat 'f' & Search -->
             <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black text-2xl select-none shadow-sm">
-                    f
-                </div>
+                <div class="w-10 h-10 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black text-2xl select-none shadow-sm">f</div>
                 <div class="hidden sm:flex items-center bg-[#f0f2f5] rounded-full px-3.5 py-2 w-56 md:w-64 text-gray-500 text-sm">
-                    <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     <span>Cari di Facebook</span>
                 </div>
             </div>
-
-            <!-- Tengah: Ikon Navigasi FB -->
             <div class="flex items-center gap-6 md:gap-10 text-gray-500">
                 <div class="text-[#1877f2] border-b-2 border-[#1877f2] py-3.5 px-2">
                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
                 </div>
-                <div class="py-3.5 px-2 hover:text-[#1877f2] transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                </div>
-                <div class="py-3.5 px-2 hover:text-[#1877f2] transition-colors hidden sm:block">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
             </div>
-
-            <!-- Kanan: Menu Dots -->
-            <div class="flex items-center gap-2">
-                <div class="w-9 h-9 rounded-full bg-[#e4e6eb] flex items-center justify-center text-gray-700">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-                </div>
-            </div>
+            <div class="w-9 h-9 rounded-full bg-[#e4e6eb] flex items-center justify-center text-gray-700 font-bold">⋮</div>
         </div>
     </header>
 
-    <!-- HEADER PROFIL FACEBOOK (COVER + PP BULAT + NAMA EDITABLE) -->
+    <!-- HEADER PROFIL FACEBOOK -->
     <section class="bg-white shadow-sm border-b border-gray-200 mb-8">
         <div class="max-w-5xl mx-auto">
-            
-            <!-- FOTO SAMPUL (COVER PHOTO) -->
+            <!-- FOTO SAMPUL -->
             <div id="cover-wrapper" class="relative w-full h-56 sm:h-72 md:h-80 bg-[#1877f2] rounded-b-xl overflow-hidden cursor-pointer group">
                 <input type="file" id="cover-input" class="hidden" accept="image/*">
                 <img id="cover-img" src="" alt="Cover" class="w-full h-full object-cover hidden">
-                
-                <!-- Placeholder Default Sampul Biru Facebook -->
                 <div id="cover-placeholder" class="w-full h-full flex flex-col items-center justify-center text-white/90 p-4 text-center select-none bg-gradient-to-r from-[#1877f2] to-[#0d65d9]">
                     <span class="text-xl md:text-3xl font-extrabold tracking-wide">FOTO SAMPUL FACEBOOK</span>
-                    <span class="text-xs md:text-sm mt-1 opacity-80">Klik di mana saja pada area biru ini untuk mengunggah gambar latar belakang</span>
+                    <span class="text-xs md:text-sm mt-1 opacity-80">Klik area ini untuk mengganti foto sampul (Tersimpan Online)</span>
                 </div>
-
-                <!-- Tombol Ganti Sampul Pojok Kanan Bawah -->
-                <div class="absolute bottom-4 right-4 bg-white/95 hover:bg-white text-gray-800 text-xs font-bold px-3.5 py-2 rounded-lg shadow-md flex items-center gap-2 transition-all">
-                    <svg class="w-4 h-4 text-[#1877f2]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
-                    <span>Edit Foto Sampul</span>
+                <div id="edit-cover-badge" class="absolute bottom-4 right-4 bg-white/95 text-gray-800 text-xs font-bold px-3.5 py-2 rounded-lg shadow-md">
+                    Edit Foto Sampul
                 </div>
             </div>
 
-            <!-- INFO PROFIL DI BAWAH SAMPUL -->
+            <!-- INFO PROFIL -->
             <div class="px-4 sm:px-8 pb-4">
                 <div class="flex flex-col md:flex-row items-center md:items-end justify-between -mt-16 md:-mt-12 mb-4 gap-4">
-                    
-                    <!-- Kiri: PP Bulat Utama + Nama & Bio -->
                     <div class="flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-6 text-center md:text-left">
-                        <!-- PP Bulat Utama -->
                         <div id="main-pp-wrapper" class="relative w-36 h-36 md:w-40 md:h-40 rounded-full border-4 border-white bg-[#1877f2] shadow-lg overflow-hidden cursor-pointer group flex-shrink-0">
                             <input type="file" id="main-pp-input" class="hidden" accept="image/*">
                             <img id="main-pp-img" src="" alt="PP Utama" class="w-full h-full object-cover hidden">
-                            
                             <div id="main-pp-placeholder" class="w-full h-full flex flex-col items-center justify-center text-white p-2 select-none">
-                                <svg class="w-10 h-10 mb-1 opacity-90" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
-                                <span class="text-[11px] font-bold leading-tight">Klik Isi PP</span>
-                            </div>
-
-                            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="text-white text-xs font-bold">Ganti PP</span>
+                                <span class="text-xs font-bold">Klik Isi PP</span>
                             </div>
                         </div>
-
-                        <!-- Nama Profil & Subjudul (Bisa Diketik & Otomatis Tersimpan) -->
                         <div class="pb-1">
-                            <h1 id="profile-name" contenteditable="true" data-save-key="fb_main_profile_name" class="text-2xl sm:text-3xl font-extrabold text-[#050505] tracking-tight">
+                            <h1 id="profile-name" contenteditable="true" data-db-key="main_profile_name" class="text-2xl sm:text-3xl font-extrabold text-[#050505] tracking-tight">
                                 Kelompok 1 Kelas B Informatika
                             </h1>
-                            <p id="profile-bio" contenteditable="true" data-save-key="fb_main_profile_bio" class="text-sm sm:text-base font-medium text-[#65676b] mt-1">
-                                Mata Kuliah Pengantar Teknologi Informasi (PTI) • Materi: Facebook (Klik teks ini untuk mengedit)
+                            <p id="profile-bio" contenteditable="true" data-db-key="main_profile_bio" class="text-sm sm:text-base font-medium text-[#65676b] mt-1">
+                                Mata Kuliah Pengantar Teknologi Informasi (PTI) • Materi: Facebook
                             </p>
                         </div>
                     </div>
-
-                    <!-- Kanan: Tombol Aksi Ala Facebook -->
                     <div class="flex items-center gap-2 pb-1">
-                        <div class="bg-[#1877f2] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-1.5 shadow-sm select-none">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/></svg>
-                            <span>Disukai</span>
-                        </div>
-                        <div class="bg-[#e4e6eb] text-[#050505] text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-1.5 select-none">
-                            <span>Anggota (8)</span>
-                        </div>
+                        <div class="bg-[#1877f2] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm">Disukai</div>
+                        <div class="bg-[#e4e6eb] text-[#050505] text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg">Anggota (8)</div>
                     </div>
-                </div>
-
-                <!-- Tab Menu Halaman Facebook -->
-                <div class="border-t border-gray-200 pt-1 flex items-center gap-6 text-sm font-semibold text-[#65676b] overflow-x-auto">
-                    <span class="text-[#1877f2] border-b-2 border-[#1877f2] py-3 px-2 whitespace-nowrap">Postingan</span>
-                    <span class="py-3 px-2 whitespace-nowrap">Tentang</span>
-                    <span class="py-3 px-2 whitespace-nowrap">Anggota</span>
-                    <span class="py-3 px-2 whitespace-nowrap">Foto</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FEED POSTINGAN ANGGOTA (KARTU POSTINGAN SOSMED) -->
-    <main id="posts-container" class="max-w-xl mx-auto px-4 flex flex-col gap-6">
-        <!-- Kartu postingan untuk ke-8 anggota akan dirender rapi oleh JavaScript -->
-    </main>
+    <!-- FEED POSTINGAN ANGGOTA -->
+    <main id="posts-container" class="max-w-xl mx-auto px-4 flex flex-col gap-6"></main>
 
-    <!-- FOOTER PENUTUP -->
+    <!-- FOOTER -->
     <footer class="max-w-xl mx-auto px-4 mt-10">
         <div class="bg-white rounded-xl border border-gray-200 p-8 text-center shadow-sm">
             <p class="text-xs font-bold uppercase tracking-widest text-[#65676b] mb-1">Kelompok 1 • Kelas B Informatika</p>
@@ -171,147 +113,136 @@
         </div>
     </footer>
 
-    <!-- MENU PENGATURAN TITIK 3 (POJOK KANAN BAWAH) -->
+    <!-- MENU TITIK 3 -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
         <div id="settings-menu" class="hidden mb-3 w-60 bg-white rounded-xl shadow-xl border border-gray-200 py-2 flex flex-col overflow-hidden">
-            <button id="btn-reset-all" class="w-full text-left px-4 py-3 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2.5">
-                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                Reset Semua Foto & Teks ke Awal
+            <button id="btn-reset-all" class="w-full text-left px-4 py-3 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors">
+                Reset Semua Data Online
             </button>
         </div>
-
-        <button id="three-dots-btn" title="Pengaturan" class="w-12 h-12 bg-white border border-gray-300 text-[#1c1e21] hover:bg-[#1877f2] hover:text-white hover:border-[#1877f2] rounded-full shadow-lg flex items-center justify-center transition-all">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
-            </svg>
+        <button id="three-dots-btn" class="w-12 h-12 bg-white border border-gray-300 text-[#1c1e21] hover:bg-[#1877f2] hover:text-white rounded-full shadow-lg flex items-center justify-center font-bold text-xl">
+            ⋮
         </button>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const PREFIX = 'fb_pti_v2_';
+        // =========================================================================
+        // TEMPEL URL FIREBASE REALTIME DATABASE KAMU DI BAWAH INI (tanpa garis miring di akhir)
+        // Contoh: "https://web-pti-facebook-default-rtdb.asia-southeast1.firebasedatabase.app"
+        const FIREBASE_DB_URL = "TEMPEL_URL_FIREBASE_KAMU_DISINI";
+        // =========================================================================
 
-            // Data default ke-8 anggota kelompok
+        document.addEventListener('DOMContentLoaded', async () => {
+            const syncStatus = document.getElementById('sync-status');
+
+            function setStatus(text, colorClass) {
+                syncStatus.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass}"></span><span>${text}</span>`;
+            }
+
+            // Fungsi Simpan ke Cloud Firebase
+            async function saveToCloud(key, value) {
+                if (FIREBASE_DB_URL.includes("TEMPEL_URL")) {
+                    alert("URL Firebase belum diisi di dalam kode HTML!");
+                    return;
+                }
+                setStatus("Menyimpan ke Cloud...", "bg-yellow-500 animate-ping");
+                try {
+                    await fetch(`${FIREBASE_DB_URL}/pti_fb_data/${key}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(value)
+                    });
+                    setStatus("Tersimpan Online", "bg-green-500");
+                } catch (err) {
+                    setStatus("Gagal Menyimpan", "bg-red-500");
+                    console.error(err);
+                }
+            }
+
+            // Fungsi Ambil Semua Data dari Cloud Firebase
+            async function loadFromCloud() {
+                if (FIREBASE_DB_URL.includes("TEMPEL_URL")) return {};
+                setStatus("Memuat Data...", "bg-blue-500 animate-pulse");
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/pti_fb_data.json`);
+                    const data = await res.json();
+                    setStatus("Terhubung ke Cloud", "bg-green-500");
+                    return data || {};
+                } catch (err) {
+                    setStatus("Offline / Error", "bg-red-500");
+                    return {};
+                }
+            }
+
             const members = [
-                { id: 1, name: 'AL DZAQY AWALIA NUSYA SN.', handle: '@D121261095', role: 'Anggota 01 • Pewawancara — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 124, comments: 18, shares: 5 },
-                { id: 2, name: 'ANDI MUH. SHAFWAN FARUQ UTAMA', handle: '@D121261044', role: 'Anggota 02 • Pewawancara — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 142, comments: 21, shares: 7 },
-                { id: 3, name: 'DZULFAHMI FARHAN', handle: '@D121261008', role: 'Anggota 03 • Editor — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 156, comments: 29, shares: 11 },
-                { id: 4, name: 'LARASWATI', handle: '@D121261068', role: 'Anggota 04 • Editor — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 198, comments: 34, shares: 14 },
-                { id: 5, name: 'MUH. ARIAPTA FIRJATULLAH RACHMANA', handle: '@D121261011', role: 'Anggota 05 • Pewawancara — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 131, comments: 16, shares: 4 },
-                { id: 6, name: 'MUHAMMAD HAIDAR HASAN HAS', handle: '@D121261086', role: 'Anggota 06 • Editor — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 149, comments: 24, shares: 9 },
-                { id: 7, name: 'MUHAMMAD ZAKY FAKHRI WIJAYA', handle: '@D121261032', role: 'Anggota 07 • Yel Yel — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 165, comments: 27, shares: 8 },
-                { id: 8, name: 'SITI NURFADHILAH ILHAM', handle: '@D121261089', role: 'Anggota 08 • Yel Yel — Klik teks caption ini untuk mengetik manual dan otomatis tersimpan.', likes: 173, comments: 31, shares: 12 }
+                { id: 1, name: 'AL DZAQY AWALIA NUSYA SN.', handle: '@D121261095', role: 'Anggota 01 • Pewawancara — Klik untuk mengisi caption', likes: 124, comments: 18, shares: 5 },
+                { id: 2, name: 'ANDI MUH. SHAFWAN FARUQ UTAMA', handle: '@D121261044', role: 'Anggota 02 • Pewawancara — Klik untuk mengisi caption', likes: 142, comments: 21, shares: 7 },
+                { id: 3, name: 'DZULFAHMI FARHAN', handle: '@D121261008', role: 'Anggota 03 • Editor — Klik untuk mengisi caption', likes: 156, comments: 29, shares: 11 },
+                { id: 4, name: 'LARASWATI', handle: '@D121261068', role: 'Anggota 04 • Editor — Klik untuk mengisi caption', likes: 198, comments: 34, shares: 14 },
+                { id: 5, name: 'MUH. ARIAPTA FIRJATULLAH RACHMANA', handle: '@D121261011', role: 'Anggota 05 • Pewawancara — Klik untuk mengisi caption', likes: 131, comments: 16, shares: 4 },
+                { id: 6, name: 'MUHAMMAD HAIDAR HASAN HAS', handle: '@D121261086', role: 'Anggota 06 • Editor — Klik untuk mengisi caption', likes: 149, comments: 24, shares: 9 },
+                { id: 7, name: 'MUHAMMAD ZAKY FAKHRI WIJAYA', handle: '@D121261032', role: 'Anggota 07 • Yel Yel — Klik untuk mengisi caption', likes: 165, comments: 27, shares: 8 },
+                { id: 8, name: 'SITI NURFADHILAH ILHAM', handle: '@D121261089', role: 'Anggota 08 • Yel Yel — Klik untuk mengisi caption', likes: 173, comments: 31, shares: 12 }
             ];
 
             const postsContainer = document.getElementById('posts-container');
 
-            // Render seluruh kartu postingan anggota
             members.forEach(m => {
                 const postCard = document.createElement('article');
                 postCard.className = 'bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden';
                 postCard.innerHTML = `
-                    <!-- Header Postingan: PP Bulat Kecil + Nama + Username -->
                     <div class="p-4 flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <!-- PP Bulat Kecil (Klik untuk Upload & Save) -->
-                            <div class="avatar-upload relative w-11 h-11 rounded-full bg-gray-200 overflow-hidden cursor-pointer group flex-shrink-0 border border-gray-300" data-key="${PREFIX}avatar_${m.id}" title="Klik untuk ganti foto profil kecil">
+                            <div class="avatar-upload relative w-11 h-11 rounded-full bg-gray-200 overflow-hidden cursor-pointer group flex-shrink-0 border border-gray-300" data-db-key="avatar_${m.id}">
                                 <input type="file" class="hidden file-input" accept="image/*">
                                 <img src="" class="w-full h-full object-cover hidden target-img" alt="PP">
-                                <div class="w-full h-full flex items-center justify-center text-gray-500 placeholder-box">
-                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
-                                </div>
-                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <span class="text-[9px] text-white font-bold">PP</span>
-                                </div>
+                                <div class="w-full h-full flex items-center justify-center text-gray-500 placeholder-box text-[10px] font-bold">PP</div>
                             </div>
-
-                            <!-- Nama & Username (Klik untuk Edit Manual & Save) -->
                             <div>
-                                <h3 contenteditable="true" data-save-key="${PREFIX}name_${m.id}" class="font-bold text-sm sm:text-base text-[#050505] leading-snug">${m.name}</h3>
+                                <h3 contenteditable="true" data-db-key="name_${m.id}" class="font-bold text-sm sm:text-base text-[#050505]">${m.name}</h3>
                                 <div class="flex items-center gap-1.5 text-xs text-[#65676b]">
-                                    <span contenteditable="true" data-save-key="${PREFIX}handle_${m.id}">${m.handle}</span>
-                                    <span>•</span>
-                                    <span>Baru saja</span>
-                                    <span>•</span>
-                                    <svg class="w-3.5 h-3.5 text-gray-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z" clip-rule="evenodd"/></svg>
+                                    <span contenteditable="true" data-db-key="handle_${m.id}">${m.handle}</span>
+                                    <span>• Baru saja</span>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="text-gray-400 select-none font-bold px-2">•••</div>
                     </div>
-
-                    <!-- Caption Postingan (Bisa Diketik Manual & Otomatis Tersimpan) -->
                     <div class="px-4 pb-3">
-                        <p contenteditable="true" data-save-key="${PREFIX}caption_${m.id}" class="text-sm text-[#050505] leading-relaxed">${m.role}</p>
+                        <p contenteditable="true" data-db-key="caption_${m.id}" class="text-sm text-[#050505] leading-relaxed">${m.role}</p>
                     </div>
-
-                    <!-- Foto Postingan (Klik untuk Upload & Otomatis Tersimpan) -->
                     <div class="px-4 pb-3">
-                        <div class="post-photo-upload relative w-full aspect-[4/3] bg-[#e4e6eb] rounded-xl overflow-hidden cursor-pointer group border border-gray-200" data-key="${PREFIX}photo_${m.id}">
+                        <div class="post-photo-upload relative w-full aspect-[1080/1350] bg-[#e4e6eb] rounded-xl overflow-hidden cursor-pointer group border border-gray-200" data-db-key="photo_${m.id}">
                             <input type="file" class="hidden file-input" accept="image/*">
                             <img src="" class="w-full h-full object-cover hidden target-img" alt="Foto Postingan">
                             <div class="w-full h-full flex flex-col items-center justify-center text-gray-500 p-4 text-center placeholder-box select-none">
-                                <svg class="w-12 h-12 mb-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                <span class="text-sm font-semibold text-gray-600">Klik untuk Unggah Foto Postingan</span>
-                                <span class="text-xs text-gray-400 mt-1">Foto otomatis tersimpan di browser</span>
-                            </div>
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="bg-white text-gray-900 text-xs font-bold px-3.5 py-2 rounded-lg shadow">Ganti Foto Postingan</span>
+                                <span class="text-sm font-semibold text-gray-600">Klik untuk Unggah Foto Postingan (1080×1350)</span>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Baris Statistik Like, Komentar, Share -->
                     <div class="px-4 py-2.5 flex items-center justify-between text-xs text-[#65676b] border-t border-gray-100">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-5 h-5 rounded-full bg-[#1877f2] text-white flex items-center justify-center">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/></svg>
-                            </span>
-                            <span class="like-count font-medium" data-base="${m.likes}">${m.likes} Suka</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span>${m.comments} Komentar</span>
-                            <span>${m.shares} Kali dibagikan</span>
-                        </div>
+                        <span class="like-count font-medium" data-base="${m.likes}">${m.likes} Suka</span>
+                        <span>${m.comments} Komentar • ${m.shares} Bagikan</span>
                     </div>
-
-                    <!-- Tombol Aksi Bawah (Suka, Komentar, Bagikan) -->
                     <div class="px-2 py-1 border-t border-gray-200 grid grid-cols-3 text-xs sm:text-sm font-semibold text-[#65676b]">
-                        <button type="button" class="like-btn py-2 rounded-lg hover:bg-gray-100 flex items-center justify-center gap-2 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
-                            <span>Suka</span>
-                        </button>
-                        <button type="button" class="py-2 rounded-lg hover:bg-gray-100 flex items-center justify-center gap-2 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                            <span>Komentar</span>
-                        </button>
-                        <button type="button" class="py-2 rounded-lg hover:bg-gray-100 flex items-center justify-center gap-2 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-                            <span>Bagikan</span>
-                        </button>
+                        <button type="button" class="like-btn py-2 rounded-lg hover:bg-gray-100">Suka</button>
+                        <button type="button" class="py-2 rounded-lg hover:bg-gray-100">Komentar</button>
+                        <button type="button" class="py-2 rounded-lg hover:bg-gray-100">Bagikan</button>
                     </div>
                 `;
                 postsContainer.appendChild(postCard);
             });
 
-            // Fungsi Kompresi Gambar agar Hemat Memori Browser
+            // Kompresi gambar agar cepat diunggah dan ringan di database
             function compressImage(file, maxWidth, quality, callback) {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxWidth) {
-                            h = h * (maxWidth / w);
-                            w = maxWidth;
-                        }
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h = h * (maxWidth / w); w = maxWidth; }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                         callback(canvas.toDataURL('image/jpeg', quality));
                     };
                     img.src = e.target.result;
@@ -319,145 +250,116 @@
                 reader.readAsDataURL(file);
             }
 
-            // Setup Upload & Load untuk Cover Photo
+            // Muat data awal dari Cloud
+            const cloudData = await loadFromCloud();
+
+            // Terapkan Cover Photo & sembunyikan badge Edit Foto Sampul setelah foto terpasang
             const coverWrapper = document.getElementById('cover-wrapper');
             const coverInput = document.getElementById('cover-input');
             const coverImg = document.getElementById('cover-img');
             const coverPlaceholder = document.getElementById('cover-placeholder');
-            const savedCover = localStorage.getItem(PREFIX + 'cover');
-            if (savedCover) {
-                coverImg.src = savedCover;
+            const editCoverBadge = document.getElementById('edit-cover-badge');
+
+            function showCoverImage(url) {
+                coverImg.src = url;
                 coverImg.classList.remove('hidden');
                 coverPlaceholder.classList.add('hidden');
+                editCoverBadge.classList.add('hidden');
+            }
+
+            if (cloudData.cover) {
+                showCoverImage(cloudData.cover);
             }
             coverWrapper.addEventListener('click', () => coverInput.click());
             coverInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    compressImage(e.target.files[0], 1100, 0.75, (dataUrl) => {
-                        try {
-                            localStorage.setItem(PREFIX + 'cover', dataUrl);
-                            coverImg.src = dataUrl;
-                            coverImg.classList.remove('hidden');
-                            coverPlaceholder.classList.add('hidden');
-                        } catch (err) {
-                            alert('Memori browser penuh! Gunakan gambar yang lebih kecil atau reset data.');
-                        }
+                if (e.target.files?.[0]) {
+                    compressImage(e.target.files[0], 900, 0.7, (url) => {
+                        showCoverImage(url);
+                        saveToCloud('cover', url);
                     });
                 }
             });
 
-            // Setup Upload & Load untuk Main PP Bulat
+            // Terapkan Main PP
             const mainPpWrapper = document.getElementById('main-pp-wrapper');
             const mainPpInput = document.getElementById('main-pp-input');
             const mainPpImg = document.getElementById('main-pp-img');
             const mainPpPlaceholder = document.getElementById('main-pp-placeholder');
-            const savedMainPp = localStorage.getItem(PREFIX + 'main_pp');
-            if (savedMainPp) {
-                mainPpImg.src = savedMainPp;
+            if (cloudData.main_pp) {
+                mainPpImg.src = cloudData.main_pp;
                 mainPpImg.classList.remove('hidden');
                 mainPpPlaceholder.classList.add('hidden');
             }
             mainPpWrapper.addEventListener('click', () => mainPpInput.click());
             mainPpInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    compressImage(e.target.files[0], 400, 0.8, (dataUrl) => {
-                        try {
-                            localStorage.setItem(PREFIX + 'main_pp', dataUrl);
-                            mainPpImg.src = dataUrl;
-                            mainPpImg.classList.remove('hidden');
-                            mainPpPlaceholder.classList.add('hidden');
-                        } catch (err) {
-                            alert('Memori browser penuh!');
-                        }
+                if (e.target.files?.[0]) {
+                    compressImage(e.target.files[0], 300, 0.75, (url) => {
+                        mainPpImg.src = url; mainPpImg.classList.remove('hidden'); mainPpPlaceholder.classList.add('hidden');
+                        saveToCloud('main_pp', url);
                     });
                 }
             });
 
-            // Setup Upload & Load untuk PP Kecil & Foto Postingan Tiap Anggota
+            // Terapkan Foto & Avatar Tiap Anggota
             document.querySelectorAll('.avatar-upload, .post-photo-upload').forEach(box => {
-                const key = box.getAttribute('data-key');
+                const key = box.getAttribute('data-db-key');
                 const input = box.querySelector('.file-input');
                 const img = box.querySelector('.target-img');
                 const placeholder = box.querySelector('.placeholder-box');
                 const isAvatar = box.classList.contains('avatar-upload');
 
-                const saved = localStorage.getItem(key);
-                if (saved) {
-                    img.src = saved;
+                if (cloudData[key]) {
+                    img.src = cloudData[key];
                     img.classList.remove('hidden');
                     if (placeholder) placeholder.classList.add('hidden');
                 }
 
                 box.addEventListener('click', () => input.click());
                 input.addEventListener('change', (e) => {
-                    if (e.target.files && e.target.files[0]) {
-                        compressImage(e.target.files[0], isAvatar ? 200 : 650, 0.75, (dataUrl) => {
-                            try {
-                                localStorage.setItem(key, dataUrl);
-                                img.src = dataUrl;
-                                img.classList.remove('hidden');
-                                if (placeholder) placeholder.classList.add('hidden');
-                            } catch (err) {
-                                alert('Memori penyimpanan browser penuh! Silakan klik menu titik tiga di pojok kanan bawah untuk mereset.');
-                            }
+                    if (e.target.files?.[0]) {
+                        compressImage(e.target.files[0], isAvatar ? 180 : 600, 0.72, (url) => {
+                            img.src = url;
+                            img.classList.remove('hidden');
+                            if (placeholder) placeholder.classList.add('hidden');
+                            saveToCloud(key, url);
                         });
                     }
                 });
             });
 
-            // Setup Auto-Save untuk Semua Teks Editable (Nama Profil, Bio, Nama Anggota, Caption)
+            // Terapkan & Auto-Save Teks Editable
             document.querySelectorAll('[contenteditable="true"]').forEach(el => {
-                const saveKey = el.getAttribute('data-save-key');
-                const savedText = localStorage.getItem(saveKey);
-                if (savedText !== null) {
-                    el.innerText = savedText;
-                }
+                const key = el.getAttribute('data-db-key');
+                if (cloudData[key]) el.innerText = cloudData[key];
 
+                let timeoutId;
                 el.addEventListener('input', () => {
-                    localStorage.setItem(saveKey, el.innerText);
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => saveToCloud(key, el.innerText), 800);
                 });
             });
 
-            // Fitur Klik Tombol Suka (Like)
+            // Tombol Like
             document.querySelectorAll('.like-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const card = btn.closest('article');
-                    const countEl = card.querySelector('.like-count');
-                    const baseLikes = parseInt(countEl.getAttribute('data-base'), 10);
-                    const isLiked = btn.classList.toggle('text-[#1877f2]');
-                    
-                    if (isLiked) {
-                        countEl.innerText = `${baseLikes + 1} Suka`;
-                    } else {
-                        countEl.innerText = `${baseLikes} Suka`;
-                    }
+                    const countEl = btn.closest('article').querySelector('.like-count');
+                    const base = parseInt(countEl.getAttribute('data-base'), 10);
+                    const liked = btn.classList.toggle('text-[#1877f2]');
+                    countEl.innerText = `${liked ? base + 1 : base} Suka`;
                 });
             });
 
-            // Menu Pengaturan Titik Tiga (⋮)
+            // Menu Titik 3
             const threeDotsBtn = document.getElementById('three-dots-btn');
             const settingsMenu = document.getElementById('settings-menu');
-            const btnResetAll = document.getElementById('btn-reset-all');
+            threeDotsBtn.addEventListener('click', (e) => { e.stopPropagation(); settingsMenu.classList.toggle('hidden'); });
+            document.addEventListener('click', () => settingsMenu.classList.add('hidden'));
 
-            threeDotsBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                settingsMenu.classList.toggle('hidden');
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!settingsMenu.contains(e.target) && e.target !== threeDotsBtn) {
-                    settingsMenu.classList.add('hidden');
-                }
-            });
-
-            btnResetAll.addEventListener('click', () => {
-                settingsMenu.classList.add('hidden');
-                if (confirm('Yakin ingin menghapus semua foto dan mengembalikan seluruh teks ke pengaturan awal?')) {
-                    Object.keys(localStorage).forEach(k => {
-                        if (k.startsWith(PREFIX) || k.startsWith('fb_main_profile')) {
-                            localStorage.removeItem(k);
-                        }
-                    });
+            document.getElementById('btn-reset-all').addEventListener('click', async () => {
+                if (confirm('Hapus semua data online dan kembalikan ke awal?')) {
+                    if (!FIREBASE_DB_URL.includes("TEMPEL_URL")) {
+                        await fetch(`${FIREBASE_DB_URL}/pti_fb_data.json`, { method: 'DELETE' });
+                    }
                     location.reload();
                 }
             });
